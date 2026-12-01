@@ -1,0 +1,86 @@
+# Full local stack.
+#
+#   docker compose up --build              backend + frontend, embedded stores
+#   docker compose --profile full up       adds PostgreSQL, Neo4j and Qdrant
+#
+# The default profile needs no database servers: the platform runs on SQLite,
+# an embedded graph store and an embedded vector index. The `full` profile
+# switches the backend onto the real services.
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      DEBUG: "false"
+      LOG_JSON: "true"
+      DATA_DIR: /app/data
+      CORS_ORIGINS: http://localhost:8080,http://127.0.0.1:8080
+      ENABLE_EXTERNAL_SOURCES: ${ENABLE_EXTERNAL_SOURCES:-true}
+      EXTERNAL_USER_AGENT: ${EXTERNAL_USER_AGENT:-DrugCombinationPlatform/1.0 (research; contact: you@example.org)}
+    volumes:
+      - backend-data:/app/data
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+  # --- optional production-grade stores (profile: full) --------------------
+  postgres:
+    image: postgres:17-alpine
+    profiles: ["full"]
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-dcp}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-dcp}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-dcp}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  neo4j:
+    image: neo4j:5-community
+    profiles: ["full"]
+    environment:
+      NEO4J_AUTH: ${NEO4J_USER:-neo4j}/${NEO4J_PASSWORD:?set NEO4J_PASSWORD in .env}
+      NEO4J_server_memory_heap_max__size: 1G
+    volumes:
+      - neo4j-data:/data
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:7474 >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 6
+
+  qdrant:
+    image: qdrant/qdrant:v1.12.4
+    profiles: ["full"]
+    volumes:
+      - qdrant-data:/qdrant/storage
+    ports:
+      - "6333:6333"
+
+volumes:
+  backend-data:
+  postgres-data:
+  neo4j-data:
+  qdrant-data:

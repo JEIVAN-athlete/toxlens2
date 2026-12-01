@@ -1,0 +1,35 @@
+# --- python ---------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# --- environment and secrets ---------------------------------------------
+.env
+.env.*
+!.env.example
+
+# --- runtime data ---------------------------------------------------------
+data/
+*.db
+*.sqlite3
+*.log
+.http_cache/
+
+# --- node -----------------------------------------------------------------
+node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+
+# --- os -------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+
+# NOTE: datasets/ and model_artifacts/ are deliberately NOT ignored. The
+# processed datasets, the trained model files and their evaluation metadata are
+# what make a report reproducible, so they are versioned with the code.

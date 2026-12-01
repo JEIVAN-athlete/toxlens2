@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "featurizer_version": "b9137fc247af1301",
+  "sources": {
+    "tox21.csv": {
+      "dataset": "Tox21 (MoleculeNet distribution)",
+      "license": "Public domain (US Government work)",
+      "endpoints": [
+        "NR-AR",
+        "NR-AR-LBD",
+        "NR-AhR",
+        "NR-Aromatase",
+        "NR-ER",
+        "NR-ER-LBD",
+        "NR-PPAR-gamma",
+        "SR-ARE",
+        "SR-ATAD5",
+        "SR-HSE",
+        "SR-MMP",
+        "SR-p53"
+      ]
+    },
+    "clintox.csv": {
+      "dataset": "ClinTox (MoleculeNet)",
+      "license": "MIT",
+      "endpoints": [
+        "CT_TOX"
+      ],
+      "excluded_columns": [
+        "FDA_APPROVED"
+      ]
+    },
+    "sider.csv": {
+      "dataset": "SIDER 4.1 (MoleculeNet distribution)",
+      "license": "CC BY-NC-SA 4.0 \u2014 non-commercial",
+      "role": "adverse-effect evidence only; not a model target",
+      "n_classes": 27
+    },
+    "BBBP.csv": {
+      "dataset": "BBBP (MoleculeNet)",
+      "license": "MIT",
+      "role": "blood-brain-barrier permeability; retained but not a toxicity endpoint"
+    }
+  },
+  "endpoint_definitions": {
+    "NR-AR": {
+      "label": "Androgen receptor (full)",
+      "assay": "Tox21 nuclear-receptor agonist/antagonist signalling assay",
+      "measures": "Activity against the androgen receptor in a cell-based reporter assay.",
+      "organ_system": "Endocrine"
+    },
+    "NR-AR-LBD": {
+      "label": "Androgen receptor (ligand-binding domain)",
+      "assay": "Tox21 AR-LBD reporter assay",
+      "measures": "Activity at the androgen-receptor ligand-binding domain.",
+      "organ_system": "Endocrine"
+    },
+    "NR-AhR": {
+      "label": "Aryl hydrocarbon receptor",
+      "assay": "Tox21 AhR reporter assay",
+      "measures": "AhR activation, associated with CYP1A induction.",
+      "organ_system": "Hepatic / xenobiotic metabolism"
+    },
+    "NR-Aromatase": {
+      "label": "Aromatase inhibition",
+      "assay": "Tox21 aromatase assay",
+      "measures": "Interference with CYP19A1-mediated oestrogen synthesis.",
+      "organ_system": "Endocrine"
+    },
+    "NR-ER": {
+      "label": "Oestrogen receptor (full)",
+      "assay": "Tox21 ER reporter assay",
+      "measures": "Activity against the oestrogen receptor.",
+      "organ_system": "Endocrine"
+    },
+    "NR-ER-LBD": {
+      "label": "Oestrogen receptor (ligand-binding domain)",
+      "assay": "Tox21 ER-LBD reporter assay",
+      "measures": "Activity at the oestrogen-receptor ligand-binding domain.",
+      "organ_system": "Endocrine"
+    },
+    "NR-PPAR-gamma": {
+      "label": "PPAR-gamma",
+      "assay": "Tox21 PPAR-gamma reporter assay",
+      "measures": "PPAR-gamma modulation, relevant to metabolic signalling.",
+      "organ_system": "Metabolic"
+    },
+    "SR-ARE": {
+      "label": "Antioxidant response element",
+      "assay": "Tox21 ARE-Nrf2 stress-response assay",
+      "measures": "Oxidative-stress response pathway activation.",
+      "organ_system": "Cellular stress"
+    },
+    "SR-ATAD5": {
+      "label": "ATAD5 genotoxicity",
+      "assay": "Tox21 ATAD5 stress-response assay",
+      "measures": "DNA-damage response signalling.",
+      "organ_system": "Genotoxicity"
+    },
+    "SR-HSE": {
+      "label": "Heat-shock response element",
+      "assay": "Tox21 HSE stress-response assay",
+      "measures": "Proteotoxic stress response activation.",
+      "organ_system": "Cellular stress"
+    },
+    "SR-MMP": {
+      "label": "Mitochondrial membrane potential",
+      "assay": "Tox21 MMP assay",
+      "measures": "Disruption of mitochondrial membrane potential.",
+      "organ_system": "Mitochondrial / hepatic"
+    },
+    "SR-p53": {
+      "label": "p53 response",
+      "assay": "Tox21 p53 stress-response assay",
+      "measures": "p53 pathway activation, associated with DNA damage.",
+      "organ_system": "Genotoxicity"
+    },
+    "CT_TOX": {
+      "label": "Clinical-trial toxicity failure",
+      "assay": "ClinTox \u2014 drugs that failed clinical trials for toxicity",
+      "measures": "Whether a compound failed clinical trials for toxicity reasons. This is a historical development outcome, not a biochemical assay.",
+      "organ_system": "Clinical outcome"
+    }
+  },
+  "report": {
+    "featurizer_version": "b9137fc247af1301",
+    "n_unique_molecules": 8799,
+    "n_invalid_smiles": 12,
+    "n_duplicate_smiles_collapsed": 19,
+    "n_scaffolds": 2655,
+    "endpoints": [
+      {
+        "endpoint": "NR-AR",
+        "source": "Tox21",
+        "n_labelled": 7258,
+        "n_positive": 308,
+        "n_negative": 6950,
+        "n_missing": 1541,
+        "positive_rate": 0.042436,
+        "imbalance_ratio": 22.56
+      },
+      {
+        "endpoint": "NR-AR-LBD",
+        "source": "Tox21",
+        "n_labelled": 6751,
+        "n_positive": 237,
+        "n_negative": 6514,
+        "n_missing": 2048,
+        "positive_rate": 0.035106,
+        "imbalance_ratio": 27.49
+      },
+      {
+        "endpoint": "NR-AhR",
+        "source": "Tox21",
+        "n_labelled": 6542,
+        "n_positive": 768,
+        "n_negative": 5774,
+        "n_missing": 2257,
+        "positive_rate": 0.117395,
+        "imbalance_ratio": 7.52
+      },
+      {
+        "endpoint": "NR-Aromatase",
+        "source": "Tox21",
+        "n_labelled": 5815,
+        "n_positive": 300,
+        "n_negative": 5515,
+        "n_missing": 2984,
+        "positive_rate": 0.051591,
+        "imbalance_ratio": 18.38
+      },
+      {
+        "endpoint": "NR-ER",
+        "source": "Tox21",
+        "n_labelled": 6186,
+        "n_positive": 791,
+        "n_negative": 5395,
+        "n_missing": 2613,
+        "positive_rate": 0.127869,
+        "imbalance_ratio": 6.82
+      },
+      {
+        "endpoint": "NR-ER-LBD",
+        "source": "Tox21",
+        "n_labelled": 6948,
+        "n_positive": 349,
+        "n_negative": 6599,
+        "n_missing": 1851,
+        "positive_rate": 0.05023,
+        "imbalance_ratio": 18.91
+      },
+      {
+        "endpoint": "NR-PPAR-gamma",
+        "source": "Tox21",
+        "n_labelled": 6443,
+        "n_positive": 186,
+        "n_negative": 6257,
+        "n_missing": 2356,
+        "positive_rate": 0.028869,
+        "imbalance_ratio": 33.64
+      },
+      {
+        "endpoint": "SR-ARE",
+        "source": "Tox21",
+        "n_labelled": 5825,
+        "n_positive": 942,
+        "n_negative": 4883,
+        "n_missing": 2974,
+        "positive_rate": 0.161717,
+        "imbalance_ratio": 5.18
+      },
+      {
+        "endpoint": "SR-ATAD5",
+        "source": "Tox21",
+        "n_labelled": 7065,
+        "n_positive": 264,
+        "n_negative": 6801,
+        "n_missing": 1734,
+        "positive_rate": 0.037367,
+        "imbalance_ratio": 25.76
+      },
+      {
+        "endpoint": "SR-HSE",
+        "source": "Tox21",
+        "n_labelled": 6460,
+        "n_positive": 372,
+        "n_negative": 6088,
+        "n_missing": 2339,
+        "positive_rate": 0.057585,
+        "imbalance_ratio": 16.37
+      },
+      {
+        "endpoint": "SR-MMP",
+        "source": "Tox21",
+        "n_labelled": 5804,
+        "n_positive": 918,
+        "n_negative": 4886,
+        "n_missing": 2995,
+        "positive_rate": 0.158167,
+        "imbalance_ratio": 5.32
+      },
+      {
+        "endpoint": "SR-p53",
+        "source": "Tox21",
+        "n_labelled": 6767,
+        "n_positive": 423,
+        "n_negative": 6344,
+        "n_missing": 2032,
+        "positive_rate": 0.062509,
+        "imbalance_ratio": 15.0
+      },
+      {
+        "endpoint": "CT_TOX",
+        "source": "ClinTox",
+        "n_labelled": 1461,
+        "n_positive": 112,
+        "n_negative": 1349,
+        "n_missing": 7338,
+        "positive_rate": 0.07666,
+        "imbalance_ratio": 12.04
+      }
+    ],
+    "sider_rows": 1427,
+    "sider_classes": 27,
+    "notes": [
+      "Duplicate canonical molecules collapsed with max-aggregation per endpoint: tox21=0, clintox=19, sider=0. A measured positive outranks a measured negative; NaN never overwrites a measurement.",
+      "Tox21 and ClinTox are outer-joined on canonical structure. Endpoints not measured for a given molecule remain NaN and are masked per endpoint during training and evaluation \u2014 they are never imputed as negatives.",
+      "SIDER is exported to adverse_effects.parquet as evidence only. Side-effect presence on an approved drug label is not a toxicity measurement, so it is excluded from every model target.",
+      "No drug-combination dataset is present. DrugComb, DrugCombDB and comparable combination-screening resources are not part of the source archive and were not reachable when this build ran, so every dataset here describes single molecules. No combination-effect or combination-toxicity model is trained, and pair-level assessment is evidence-retrieval based.",
+      "The legacy combined.csv is excluded. It merged Tox21, ClinTox and SIDER into one binary label and treated unmeasured assay cells as negatives, which makes the resulting target scientifically uninterpretable."
+    ]
+  }
+}

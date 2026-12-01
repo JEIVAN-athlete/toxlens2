@@ -1,0 +1,37 @@
+# Runtime dependencies, pinned to the versions this build was developed and
+# tested against. Install with:  pip install -r backend/requirements.txt
+
+# --- web layer -------------------------------------------------------------
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+pydantic==2.13.5
+pydantic-settings==2.16.3
+httpx==0.28.1
+
+# --- persistence -----------------------------------------------------------
+SQLAlchemy==2.1.9
+aiosqlite==0.22.1          # default embedded relational backend
+# asyncpg==0.30.0          # uncomment for PostgreSQL (DATABASE_URL=postgresql+asyncpg://...)
+
+# --- cheminformatics -------------------------------------------------------
+rdkit==2026.9.2
+
+# --- modelling -------------------------------------------------------------
+scikit-learn==1.9.1
+xgboost==3.4.1
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
+joblib==1.6.0
+pyarrow==26.0.1            # parquet IO for the processed datasets
+
+# --- graph -----------------------------------------------------------------
+networkx==3.7
+# neo4j==5.28.1            # uncomment for the Neo4j graph backend (GRAPH_BACKEND=neo4j)
+
+# --- vectors ---------------------------------------------------------------
+# qdrant-client==1.12.1    # uncomment for the Qdrant vector backend (VECTOR_BACKEND=qdrant)
+# sentence-transformers==3.3.1   # uncomment for EMBEDDING_PROVIDER=sentence_transformers
+
+# --- reports ---------------------------------------------------------------
+# reportlab==4.2.5         # uncomment to enable server-side PDF export

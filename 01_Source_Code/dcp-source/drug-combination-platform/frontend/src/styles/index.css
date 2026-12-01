@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-mist font-sans text-base text-ink antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Numerals line up in tables and in evidence-grade readouts, which is the
+     whole point of this interface. */
+  table,
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  *:focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-paper;
+  }
+
+  ::selection {
+    background-color: rgba(14, 124, 134, 0.18);
+  }
+}
+
+@layer components {
+  /* A data surface. Borders rather than shadows: this reads as an instrument
+     panel, not a stack of floating cards. */
+  .panel {
+    @apply border border-line bg-paper;
+  }
+
+  .panel-head {
+    @apply flex items-baseline justify-between gap-4 border-b border-line px-5 py-3.5;
+  }
+
+  .hairline {
+    @apply border-b border-line;
+  }
+
+  .link {
+    @apply text-accent underline decoration-accent/30 decoration-1 underline-offset-2
+      transition-colors duration-fast hover:decoration-accent;
+  }
+
+  .mono {
+    @apply font-mono text-xs text-ink-muted;
+  }
+
+  /* Reduced-motion is respected globally rather than per-component. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #c3cedc transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: #c3cedc;
+    border-radius: 4px;
+  }
+}
